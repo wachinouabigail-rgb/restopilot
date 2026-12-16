@@ -52,7 +52,7 @@ window.exportRep=function(){
  ['Date','Ventes']].concat(d.jours.map(x=>[x.j,x.t]),[[],['Produit','Quantité','Total']],d.produits.map(p=>[p.n,p.q,p.t]),[[],['Paiement','Total']],d.paiements.map(p=>[PAY[p.m]||p.m,p.t]));
  const csv='\ufeff'+L.map(r=>r.map(c=>{c=String(c??'');return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\n');
  const el=document.createElement('a');
- el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  el.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
  el.download='rapport-restopilot.csv';
  document.body.appendChild(el);el.click();el.remove();
 };
